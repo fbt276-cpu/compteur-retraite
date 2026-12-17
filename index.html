@@ -8,7 +8,7 @@ Nom du programme  : Compte à rebours (COMPTEUR_RETRAITE)
 Auteur            : ODET François
 Société           : NEXXAT
 Copyright         : © NEXXAT - ODET François 2026
-Version           : v1.2.0
+Version           : v1.2.2
 Date de création  : 2026-02-24 10:00
 Langage           : HTML5 / CSS3 / JavaScript ES2023
 Sourcé par        : Claude IA
@@ -17,6 +17,9 @@ Description       : Compte à rebours vers une date cible paramétrable
                     (1er juin 2030 par défaut), avec cadran des secondes.
 ------------------------------------------------------------
 Historique des versions :
+  v1.2.2 - 2026-12-17 22:01 - Cadran gradué en secondes (demande de François) :
+           - Chiffres 60, 5, 10… 55 à la place des heures 1 à 12
+           - Les 60 graduations sont plus visibles
   v1.2.0 - 2026-12-17 20:57 - Cadran en compte à rebours (demande de François) :
            - L'aiguille montre les secondes restantes et tourne en sens antihoraire
            - Cadran et ligne Secondes affichent le même nombre
@@ -340,7 +343,7 @@ Historique des versions :
 </div>
 
 <footer>
-  v1.2.0 &nbsp;|&nbsp; © <span>NEXXAT</span> - ODET François 2026 &nbsp;|&nbsp; Sourcé par <span>Claude IA</span>
+  v1.2.2 &nbsp;|&nbsp; © <span>NEXXAT</span> - ODET François 2026 &nbsp;|&nbsp; Sourcé par <span>Claude IA</span>
 </footer>
 
 <script>
@@ -516,7 +519,7 @@ function drawClock(seconds) {
     const y1 = CY + Math.sin(angle) * (R - 8);
     const x2 = CX + Math.cos(angle) * (R - 8 - len);
     const y2 = CY + Math.sin(angle) * (R - 8 - len);
-    ctx.strokeStyle = isMajor ? '#00d4ff' : '#1a3a55';
+    ctx.strokeStyle = isMajor ? '#00d4ff' : '#4a7a9b';
     ctx.lineWidth = isMajor ? 2 : 1;
     ctx.beginPath();
     ctx.moveTo(x1, y1);
@@ -524,7 +527,7 @@ function drawClock(seconds) {
     ctx.stroke();
   }
 
-  // Chiffres : 12 en haut, puis 1, 2, 3...
+  // Chiffres des secondes : 60 en haut, puis 5, 10, 15... 55
   ctx.fillStyle = '#4a7a9b';
   ctx.font = 'bold 11px "Orbitron", monospace';
   ctx.textAlign = 'center';
@@ -532,10 +535,9 @@ function drawClock(seconds) {
   for (let i = 0; i < 12; i++) {
     // position du chiffre sur le cadran
     const angle = ((i / 12) * Math.PI * 2) - Math.PI / 2;
-    const tx = CX + Math.cos(angle) * (R - 28);
-    const ty = CY + Math.sin(angle) * (R - 28);
-    // numéro : 12 en haut, puis 1, 2, 3...
-    const num = i === 0 ? 12 : i;
+    const tx = CX + Math.cos(angle) * (R - 35);
+    const ty = CY + Math.sin(angle) * (R - 35);
+    const num = i === 0 ? 60 : i * 5;
     ctx.fillStyle = i === 0 ? '#00d4ff' : '#4a7a9b';
     ctx.fillText(num, tx, ty);
   }
